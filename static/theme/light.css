@@ -1,9 +1,20 @@
 :root {
   --color: var(--light-color);
   --color-sec: var(--light-color-sec);
-  --bg: var(--light-bg);
+  --bg-50: var(--light-bg-50);
+  --bg-100: var(--light-bg-100);
+  --bg-200: var(--light-bg-200);
+  --bg-300: var(--light-bg-300);
+  --bg-400: var(--light-bg-400);
+  --bg-500: var(--light-bg-500);
+  --bg-600: var(--light-bg-600);
+  --bg-700: var(--light-bg-700);
+  --bg-800: var(--light-bg-800);
+  --bg-900: var(--light-bg-900)
   --primary: var(--light-primary);
   --secondary: var(--light-secondary);
   --secondary-transperent: var(--light-secondary-transperent);
   --accent: var(--light-accent);
+  --red: var(--light-red);
+  --amber: var(--light-amber);
 }
