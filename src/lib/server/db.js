@@ -7,19 +7,19 @@ import { DateTime } from 'luxon'
 
 export const db = drizzle(env.DATABASE_URL);
 
-export function newUser(username, email, password) {
-	return db.insert(usersTable).values({ username: username.toLowerCase(), email, password }).onConflictDoNothing().returning()
+export function newUser(username, email, hashedPassword) {
+	return db.insert(usersTable).values({ username: username.toLowerCase(), email, password: hashedPassword }).onConflictDoNothing().returning()
 }
 /*
- * 0 - dosnet exist
- * 1 - exist
+ * 0 - exist
+ * 1 - doesn't exist
  * 2 - incorrect
 */
-export async function comparePasswordHash(username, hash) {
-	let res = await db.select().from(usersTable).where(eq(usersTable.username, username.toLowerCase()))
-	if (res.length == 0) return { status: 0, id: null}
-	if (await verifyPasswordHash(res[0].password, hash)) return { status: 2, id: null}
-	return { status: 1, id: res[0].id}
+export async function comparePasswordHash(username, password) {
+  let res = await db.select().from(usersTable).where(eq(usersTable.username, username.toLowerCase()))
+  if (res.length == 0) return { status: 1, id: null }
+	if (await verifyPasswordHash(res[0].password, password)) return { status: 0, id: res[0].id}
+	return { status: 2, id: null}
 }
 
 export async function getNotes(userId) {

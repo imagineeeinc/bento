@@ -1,4 +1,4 @@
-import { hashPassword, verifyPasswordHash } from '$lib/server/password.js'
+import { hashPassword } from '$lib/server/password.js'
 import { newUser, comparePasswordHash } from '$lib/server/db.js'
 import { generateSessionToken, createSession, setSessionTokenCookie } from '$lib/server/session.js'
 import { fail, redirect } from '@sveltejs/kit'
@@ -17,20 +17,18 @@ export const load = async (event) => {
 export const actions = {
 	login: async (event) => {
 		const data = await event.request.formData()
-		let username = data.get('username')
-		let password = await hashPassword(data.get('password'))
-		let res = await comparePasswordHash(username, password)
+		let res = await comparePasswordHash(data.get('username'), data.get('password'))
 		if (res.status == 2) {
 			return {
-				error: 'Invalid username or password',
-				mode: 0
-			}
-		} else if (res.status == 0) {
-			return {
-				error: 'User does not exist',
+				error: 'Incorrect username or password',
 				mode: 0
 			}
 		} else if (res.status == 1) {
+			return {
+				error: 'Incorrect username or password',
+				mode: 0
+			}
+		} else if (res.status == 0) {
 			let token = await generateSessionToken()
 			let session = await createSession(token, res.id)
 			setSessionTokenCookie(event, token, session.expiresAt)
